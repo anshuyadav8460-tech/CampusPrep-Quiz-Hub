@@ -60,13 +60,18 @@ export interface QuizResult {
   questions: Question[];
 }
 
+
 export interface QuizAttempt {
   id: string;
+  attemptId?: string;
   quizId: string;
   quizTitle: string;
   subject: string;
   score: number;
   totalQuestions: number;
+  correctAnswers: number;
+  wrongAnswers: number;
+  unanswered: number;
   percentage: number;
   timeTaken: number;
   date: string;
