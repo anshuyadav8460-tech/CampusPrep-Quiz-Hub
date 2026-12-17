@@ -1,5 +1,11 @@
 
-const API_URL = "http://localhost:5000/api/auth";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
+const API_URL = `${API_BASE_URL}/api/auth`;
+const ATTEMPT_API = `${API_BASE_URL}/api/attempts`;
+const BOOKMARK_API = `${API_BASE_URL}/api/bookmarks`;
 
 export interface User {
   id: string;
@@ -8,7 +14,6 @@ export interface User {
   email: string;
 }
 
-// Question-wise performance data
 export interface QuestionResultData {
   questionId: string;
   topic: string;
@@ -109,7 +114,7 @@ export const saveQuizAttempt = async (attempt: QuizAttemptData) => {
     throw new Error("Please login first");
   }
 
-  const response = await fetch("http://localhost:5000/api/attempts", {
+  const response = await fetch(ATTEMPT_API, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -135,7 +140,7 @@ export const getQuizAttempts = async () => {
     throw new Error("Please login first");
   }
 
-  const response = await fetch("http://localhost:5000/api/attempts", {
+  const response = await fetch(ATTEMPT_API, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -158,7 +163,7 @@ export const deleteQuizAttempts = async () => {
     throw new Error("Please login first");
   }
 
-  const response = await fetch("http://localhost:5000/api/attempts", {
+  const response = await fetch(ATTEMPT_API, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -173,8 +178,6 @@ export const deleteQuizAttempts = async () => {
 
   return data;
 };
-
-const BOOKMARK_API = "http://localhost:5000/api/bookmarks";
 
 // Add Bookmark
 export const addBookmark = async (questionId: string) => {
