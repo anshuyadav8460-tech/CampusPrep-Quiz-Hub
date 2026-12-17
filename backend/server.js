@@ -19,10 +19,15 @@ const bookmarkRoutes = require("./routes/bookmarkRoutes");
 
 const app = express();
 
-// Middleware
+// CORS Configuration
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://campus-prep-quiz-hub.vercel.app"
+];
+
 app.use(cors({
-  origin: "http://localhost:5173",
-  methods: ["GET", "POST", "PUT", "DELETE"],
+  origin: allowedOrigins,
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
@@ -40,6 +45,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/attempts", attemptRoutes);
 app.use("/api/bookmarks", bookmarkRoutes);
+
 // Server Start
 const PORT = process.env.PORT || 5000;
 
@@ -47,4 +53,7 @@ connectDB().then(() => {
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });
+}).catch((error) => {
+  console.error("Database connection failed:", error);
+  process.exit(1);
 });
